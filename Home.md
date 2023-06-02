@@ -18,7 +18,7 @@ When I enter invalid data on the sign-up form:
 * I would like to be informed of the failed validations.
 * I would like the entries that were valid to stay populated on the form, such that I only have to to fill in the entries that weren’t valid and re-enter my password to resubmit
 
-###Log In
+### Log In
 As a registered user, I want to be able to log in to the website via a log-in form.
 
 On the /login page:
