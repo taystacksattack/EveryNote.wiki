@@ -1,4 +1,9 @@
+
 # Welcome to EveryNote's Wiki
+
+## Link
+
+# https://everynote-yrm6.onrender.com/
 
 ## Feature List
 
@@ -14,18 +19,18 @@ EveryNote, an Evernote clone, is a website for users to jot down notes and tasks
 
 ### 2. Notebooks
 
-* Logged in users can select their notebooks, which provides them with a brief list of the notes contained therein. 
+* Logged in users can select their notebooks, which provides them with a brief list of the notes contained therein.
 * Logged in users can also write, edit, or delete notebooks.
 
 ### 3. Notes
 
-* Logged in users can select and read their notes. 
+* Logged in users can select and read their notes.
 * Logged in users can also write, edit, or delete notes.
-* Users can share notebooks with other users and determine if they have write capabilities. 
+* Users can share notebooks with other users and determine if they have write capabilities.
 
 ### 4. Tasks
 
-* Logged in users can select and view tasks they have created. 
+* Logged in users can select and view tasks they have created.
 * Logged in users can also write, edit, or delete tasks.
 
 ### 5. Tags
@@ -37,6 +42,126 @@ EveryNote, an Evernote clone, is a website for users to jot down notes and tasks
 
 ## DataBase Schema
 ![image](https://github.com/taystacksattack/EveryNote/assets/118297234/ecf7b572-acc4-488d-bfdf-da982dc5786c)
+
+---
+
+## React Components
+
+### Navigation
+
+* Navigation
+* ProfileButton
+* LandingPage
+
+### Users
+
+* LoginFormPage
+* LoginFormModal
+* SignupFormPage
+* SignupFormModal
+
+### Notebooks
+
+* NotebookPage
+* NewNotebook
+* NotebookDetailPage
+
+### Notes
+
+* NotesPage
+* DeleteNoteModal
+
+### Tasks
+
+* TasksPage
+* SingleTask
+* CreateTask
+* EditTask
+* DeleteTaskModal
+
+### Tags
+
+* Add SelectNoteToTag
+* AddTagToNoteForm
+* TagsPage
+* TagCreateRenameModal
+* TagDeleteModal
+
+---
+
+## Frontend Routes
+
+* Login, path '/login'
+* Signup, path '/signup'
+* Notes, path '/notes'
+* Notebooks, path '/notebooks'
+* Notboook Details, path 'notebooks/:notebookId'
+* Create Notebook, path '/notebooks/new'
+* Tasks, path '/tasks'
+* Create Task, path '/tasks/new'
+
+
+## Backend Routes
+
+### Users
+
+* Login, POST, '/login'
+* Logout DELETE, '/logout'
+* Signup POST, '/signup'
+
+### Notebooks
+
+* Notebooks List, GET, '/notebooks'
+* NotebookDetailPage, GET, '/notebook/notebookId'
+* New Notebook, POST, '/notebooks/new'
+* Edit Notebook, PUT, '/notebooks/notebookId/edit'
+* Delete Notebook, DELETE, '/notebooks/notebookId/delete'
+
+### Notes
+
+* Notes, GET, '/notes'
+* Note by Note Id, GET, '/notes/noteId'
+* New Note, POST, '/notes'
+* Edit Note by Note Id, PUT, '/notes/noteId'
+* Delete Note by Note Id, DELETE, '/notes/noteId'
+
+### Tasks
+
+* Tasks, GET, '/tasks'
+* Task by Task Id, GET, '/tasks/taskId'
+* New Task, POST, '/tasks/new'
+* Edit Task by Id, PUT, '/tasks/taskId/edit'
+* Delete Task by Id, DELETE, '/tasks/taskId/delete'
+
+### Tags
+
+* Tags, GET, '/tags'
+* Task by Task Id, GET, '/tags/taskId'
+* New Tag, POST, '/tags'
+* Edit Tag by Id, POST, '/tags/taskId'
+* Delete Tag by Id, DELETE, '/tags/tagId'
+
+## Note Tags (Join Table Query)
+
+* Note Tags, GET, '/notetags'
+* Add Tag to Note, POST, '/notetags/noteId/tagId'
+* Edit Task by Id, PUT, '/tasks/taskId/edit'
+* Delete Note Tag, DELETE, '/notetags/noteId/tagId'
+* Remove Tag from all Notes, DELETE, '/notetags/all/tagId'
+
+
+## React Store
+
+State = {
+      notebooks: {allNoteBooks},
+      notes: {allNotes},
+      notetags: { 
+            {note_to_tags},
+            {tags_to_notes},
+      },
+      tasks: {allTasks},
+      session: {user}
+}
 
 ---
 
@@ -75,7 +200,7 @@ Log out
 As a logged in user, I want to find a log out button on the navigation bar
 
 While on any page of the site:
-* I can log out of my account and be redirected to the website’s home page 
+* I can log out of my account and be redirected to the website’s home page
 
 ### Create Notes
 As a logged in user, I want a button to create a new note.
@@ -86,7 +211,7 @@ When I click on the button to create a note:
 
 View Notes
 As a logged in user, I want to be able to view all my notes.
-	
+
 When I click “Notes” in the Navigation Bar or when I click the “create a note” button:
 * I would like to see a list of all my notes by their titles and when they were last created/edited
 * On the Notes heading, I would like to see a total count of my notes (additionally can have buttons to sort/filter the notes)
@@ -110,7 +235,7 @@ As a logged in user, I want to be able to share my notes to other users or to ot
 
 When I go to my /notes page:
 * I should see a “Share” button. Upon clicking the button I can invite someone via their username or email and select their read/edit privileges
-	
+
 ### Create Tasks
 As a logged in user, I want to find a link in the navigation bar to create a new task.
 
@@ -168,7 +293,7 @@ As a logged in user, I want a button to create a tag for my notes
 
 When I click on the button to create a tag:
 * I should have a form pop up to give the tag a name and have a button to actually create it.
-	
+
 In the /notes page:
 * I also have the option to create new tag or attach a created tag to the note
 
@@ -185,3 +310,5 @@ As a logged in user, I want to be able to delete the tags I created
 When I click on an individual tag:
 * There is an option to delete the tag
 * Deleting the tag, removes the tag from all notes that had that tag
+
+
